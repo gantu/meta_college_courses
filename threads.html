@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Потоки и Параллелизм - Модуль 4</title>
+
+		<link rel="stylesheet" href="dist/reset.css">
+		<link rel="stylesheet" href="dist/reveal.css">
+		<link rel="stylesheet" href="dist/theme/simple.css" id="theme">
+
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<section>
+					<h1>Модуль 4:</h1>
+					<h2>Потоки (Threads) и Параллелизм (Concurrency)</h2>
+				</section>
+
+				<section>
+					<h2>Аналогия</h2>
+					<ul>
+						<li class="fragment"><strong>Процесс</strong> = Оборудованная кухня</li>
+						<li class="fragment"><strong>Потоки</strong> = Повара на этой кухне</li>
+					</ul>
+					<p class="fragment">Повара (потоки) работают независимо, но используют общие ресурсы (плиту, холодильник).</p>
+				</section>
+
+				<section>
+					<h2>Процесс vs Поток</h2>
+					<ul>
+						<li><strong>Процесс (Тяжеловесный)</strong>
+							<ul>
+								<li>Единица *владения ресурсами*.</li>
+								<li>Имеет **изолированную** память.</li>
+								<li>Пример: Запущенный Chrome.</li>
+							</ul>
+						</li>
+						<li class="fragment"><strong>Поток (Легковесный)</strong>
+							<ul>
+								<li>Единица *выполнения* (ЦП).</li>
+								<li>Использует **общую** память своего процесса.</li>
+								<li>Пример: Отдельная вкладка в Chrome.</li>
+							</ul>
+						</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Общая память потоков</h2>
+					<p>Все потоки внутри одного процесса разделяют:</p>
+					<ul>
+						<li>Сегмент Кода (инструкции)</li>
+						<li>Сегмент Данных (глобальные переменные)</li>
+						<li>Открытые файлы</li>
+					</ul>
+					<p class="fragment">Но у каждого потока **свой собственный**:</p>
+					<ul>
+						<li><strong>Стек</strong> (для локальных переменных)</li>
+						<li><strong>Регистры</strong> и Счетчик команд (PC)</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Процесс vs Поток: Визуально</h2>
+					<img src="images/process-vs-thread-memory.png" alt="Память процесса и потоков" style="max-height: 500px; border: 2px dashed #ccc; padding: 10px;">
+				</section>
+
+				<section>
+					<h2>Зачем нужны потоки?</h2>
+					<ol>
+						<li><strong>Отзывчивость</strong> (UI не "зависает")</li>
+						<li><strong>Обмен ресурсами</strong> (Быстрая коммуникация)</li>
+						<li><strong>Экономия</strong> (Быстрое создание и переключение)</li>
+						<li><strong>Масштабируемость</strong> (Работа на нескольких ядрах ЦП)</li>
+					</ol>
+				</section>
+
+				<section>
+					<h2>Пример: Веб-браузер</h2>
+					<p>Современный браузер использует много потоков:</p>
+					<ul>
+						<li><strong>Главный поток:</strong> Управляет UI, отвечает на клики.</li>
+						<li class="fragment"><strong>Сетевой поток:</strong> Скачивает данные и изображения.</li>
+						<li class="fragment"><strong>Поток рендеринга:</strong> Преобразует HTML в пиксели.</li>
+					</ul>
+					<p class="fragment">Если бы поток сети "завис", UI все равно бы работал!</p>
+				</section>
+
+				<section>
+					<h2>Потоки Уровня Пользователя</h2>
+					<p>Управляются библиотекой (в User Space). Ядро ОС о них не знает.</p>
+					<ul>
+						<li><strong>Плюс:</strong> Очень быстро (нет системных вызовов).</li>
+						<li class="fragment"><strong>Минус:</strong> Если 1 поток блокируется (например, ждет диск), <strong>весь процесс</strong> засыпает.</li>
+					</ul>
+				</section>
+				
+				<section>
+					<h2>Потоки Уровня Ядра</h2>
+					<p>Управляются ядром ОС (в Kernel Space). Ядро знает о каждом потоке.</p>
+					<ul>
+						<li><strong>Плюс:</strong> Если 1 поток блокируется, ядро просто запускает другой поток.</li>
+						<li class="fragment"><strong>Плюс:</strong> Могут работать на разных ядрах ЦП.</li>
+						<li class="fragment"><strong>Минус:</strong> Медленнее (требуются системные вызовы).</li>
+					</ul>
+					<p class="fragment" style="margin-top: 20px;"><strong>(Это современный стандарт)</strong></p>
+				</section>
+
+				<section>
+					<h2>Модели потоков</h2>
+					<img src="images/user-vs-kernel-threads.png" alt="Сопоставление потоков" style="max-height: 500px; border: 2px dashed #ccc; padding: 10px;">
+					<p>Слева: Потоки пользователя (все на 1 потоке ядра). Справа: Потоки ядра (1 к 1).</p>
+				</section>
+
+				<section>
+					<h2>Главная проблема потоков</h2>
+					<p>Что если два потока (Повар А и Повар Б) пытаются <strong>одновременно</strong> взять яйцо из одной коробки?</p>
+					<pre><code data-trim data-noescape>
+// Глобальная переменная
+int counter = 0;
+
+// Поток А:
+counter++;
+
+// Поток Б:
+counter++;
+					</code></pre>
+					<p class="fragment">Мы ожидаем, что `counter` будет 2, но он может стать 1!</p>
+					<p class="fragment">Это называется <strong>"Состояние гонки" (Race Condition)</strong>.</p>
+				</section>
+				
+				<section>
+					<h2>"Состояние гонки"</h2>
+					<img src="images/race-condition.png" alt="Проблема Race Condition" style="max-height: 500px; border: 2px dashed #ccc; padding: 10px;">
+					<p><code>counter++</code> — это не одна операция, а три: (1) Чтение, (2) Увеличение, (3) Запись.</p>
+				</section>
+
+				<section>
+					<h2>Ключевые выводы модуля</h2>
+					<ul>
+						<li><strong>Процесс</strong> — это контейнер для ресурсов (память).</li>
+						<li><strong>Поток</strong> — это единица выполнения (ЦП).</li>
+						<li>Потоки дают <strong>отзывчивость</strong> и <strong>масштабируемость</strong>.</li>
+						<li>Но они создают сложные проблемы, такие как <strong>"состояние гонки"</strong>...</li>
+					</ul>
+					<p class="fragment" style="margin-top: 30px;">...которые мы научимся решать в Модуле 5: Синхронизация.</p>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="dist/reveal.js"></script>
+		<script src="plugin/notes/notes.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				plugins: [ RevealNotes ]
+			});
+		</script>
+	</body>
+</html>

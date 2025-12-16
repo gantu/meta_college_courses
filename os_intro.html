@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Введение в ОС - Модуль 1</title>
+
+		<link rel="stylesheet" href="dist/reset.css">
+		<link rel="stylesheet" href="dist/reveal.css">
+		<link rel="stylesheet" href="dist/theme/simple.css" id="theme">
+
+		<style>
+			/* Немного стилей для акцентов */
+			.accent { color: #2a76dd; font-weight: bold; }
+		</style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<section>
+					<h1>Введение в Операционные Системы</h1>
+					<h3>Модуль 1</h3>
+					<p>Что это такое и зачем оно нужно?</p>
+				</section>
+
+				<section>
+					<h2>Что такое Операционная Система?</h2>
+					<p>Это системное программное обеспечение, которое:</p>
+					<ul>
+						<li>Управляет аппаратным обеспечением компьютера (железом).</li>
+						<li>Предоставляет общие службы для прикладных программ (софта).</li>
+						<li>Служит посредником между пользователем и компьютером.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Две главные роли ОС</h2>
+					<div style="display: flex; justify-content: space-around;">
+						<div style="width: 45%;">
+							<h3 class="accent">1. Менеджер Ресурсов</h3>
+							<p style="font-size: 0.8em">Как правительство. Распределяет ограниченные ресурсы (ЦП, Память, Диск) между конкурирующими программами справедливо и эффективно.</p>
+						</div>
+						<div style="width: 45%;">
+							<h3 class="accent">2. Расширенная Машина</h3>
+							<p style="font-size: 0.8em">(Абстракция). Скрывает сложность железа. Вместо "двигать головку диска" дает простой интерфейс: "сохранить файл".</p>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h2>Базовая структура компьютера</h2>
+					<ul>
+						<li><strong>ЦП (CPU):</strong> Мозг, выполняет инструкции.</li>
+						<li><strong>ОЗУ (RAM):</strong> Рабочая память (быстрая, энергозависимая).</li>
+						<li><strong>I/O Устройства:</strong> Диски, мышь, монитор, сеть.</li>
+						<li><strong>Системная Шина:</strong> Магистраль для передачи данных между ними.</li>
+					</ul>
+					<div style="margin-top: 20px; text-align: center;">
+						<p style="color: #888; border: 2px dashed #ccc; padding: 20px;">
+
+[Image of Von Neumann architecture diagram]
+</p>
+					</div>
+				</section>
+
+				<section>
+					<h2>Что происходит при включении?</h2>
+					<ol style="font-size: 0.8em;">
+						<li class="fragment"><strong>Питание:</strong> Ток поступает на материнскую плату.</li>
+						<li class="fragment"><strong>BIOS / UEFI:</strong> Запускается прошивка из ПЗУ (ROM).</li>
+						<li class="fragment"><strong>POST (Self-Test):</strong> Проверка оборудования (есть ли память? работает ли видео?).</li>
+						<li class="fragment"><strong>Загрузчик (Bootloader):</strong> BIOS ищет загрузочное устройство и запускает маленькую программу (GRUB, Windows Boot Manager).</li>
+						<li class="fragment"><strong>Ядро ОС (Kernel):</strong> Загрузчик считывает Ядро с диска в память и передает ему управление.</li>
+						<li class="fragment"><strong>Init / Systemd:</strong> Ядро запускает первый процесс.</li>
+					</ol>
+				</section>
+
+				<section>
+					<h2>Схема загрузки</h2>
+					<div style="text-align: center;">
+						<p style="color: #888; border: 2px dashed #ccc; padding: 40px;">
+
+[Image of computer boot process steps]
+</p>
+					</div>
+				</section>
+
+				<section>
+					<h2>Типы Операционных Систем</h2>
+					<ul>
+						<li><strong>Мейнфреймы:</strong> Для обработки огромных данных (банковские системы).</li>
+						<li><strong>Серверные ОС:</strong> Обслуживают множество пользователей по сети (Linux, Windows Server).</li>
+						<li><strong>Персональные (Desktop):</strong> Для одного пользователя (Windows, macOS, Linux).</li>
+						<li><strong>Мобильные:</strong> Android, iOS.</li>
+						<li><strong>Встраиваемые (Embedded):</strong> В микроволновках, автомобилях (Real-time OS).</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Ключевые выводы Модуля 1</h2>
+					<ul>
+						<li>ОС — это "прослойка" между железом и софтом.</li>
+						<li>Она управляет ресурсами (чтобы все работало быстро) и создает удобную абстракцию (чтобы программировать было легко).</li>
+						<li>Процесс загрузки передает контроль от "железа" (BIOS) к "софту" (Ядро).</li>
+					</ul>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="dist/reveal.js"></script>
+		<script>
+			Reveal.initialize({ hash: true });
+		</script>
+	</body>
+</html>

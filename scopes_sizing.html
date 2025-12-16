@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Управление Объемом и Оценка в Agile</title>
+    <link rel="stylesheet" href="dist/reset.css">
+    <link rel="stylesheet" href="dist/reveal.css">
+    <link rel="stylesheet" href="dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="plugin/highlight/monokai.css">
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section data-background-color="#001f3f">
+                <h1>УПРАВЛЕНИЕ ОБЪЕМОМ И ОЦЕНКА</h1>
+                <h2>Модуль 3: Планирование в Agile</h2>
+                <p>Проектный Менеджмент для Разработчиков Игр</p>
+            </section>
+
+            <section>
+                <h2>Объем: Что Мы Делаем (И Что Не Делаем)</h2>
+                <p>Объем — это "ЧТО" проекта. Его управление — ключевая область знаний.</p>
+
+                <div class="r-hstack" style="display: flex; flex-direction: row; align-items: center; justify-content: center;">
+                    <div class="fragment" data-fragment-index="1">
+                        <h3 class="blue-accent">Объем Продукта</h3>
+                        <ul>
+                            <li>**Функции:** Что должно быть в игре (прыжки, инвентарь).</li>
+                        </ul>
+                    </div>
+                    <div class="fragment" data-fragment-index="2">
+                        <h3 class="blue-accent">Объем Проекта</h3>
+                        <ul>
+                            <li>**Работа:** Задачи, необходимые для создания продукта (кодинг, тестирование).</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="fragment fade-in-then-semi-out" data-fragment-index="3">
+                    <h3 class="red-accent r-fit-text">Цель: Вся Работа, И Только Работа!</h3>
+                </div>
+            </section>
+
+            <section>
+                <h2>Инструмент №1: Пользовательская История (User Story)</h2>
+                <p class="fragment">Требования с точки зрения **ценности для пользователя**.</p>
+
+                <section>
+                    <h3>Формула User Story</h3>
+                    
+                    <blockquote>
+                        <p>**КАК [Роль], Я ХОЧУ [Цель/Функция], ЧТОБЫ [Ценность/Польза]**</p>
+                    </blockquote>
+                    
+                    <p class="fragment fade-in-then-semi-out green-accent">Обеспечивает фокус на ценности и простоту коммуникации.</p>
+                </section>
+
+                <section>
+                    <h3>Примеры (Геймдев)</h3>
+                    <table style="width: 100%; font-size: 0.85em;">
+                        <thead>
+                            <tr><th>User Story</th><th>Ценность</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment"><td>*Как игрок*, я хочу **видеть туториал при первом запуске**, чтобы *быстро понять механики*.</td><td>Снижение порога входа</td></tr>
+                            <tr class="fragment"><td>*Как опытный игрок*, я хочу **сохранять свой прогресс**, чтобы *не проходить игру заново*.</td><td>Сохранение игрового времени</td></tr>
+                            <tr class="fragment"><td>*Как художник*, я хочу **иметь библиотеку готовых текстур**, чтобы *быстро создавать новые уровни*.</td><td>Ускорение производства</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+
+            <section>
+                <h2>От Истории к Задаче: Декомпозиция</h2>
+                <p>Большие истории (Эпики) нужно разбивать на маленькие задачи.</p>
+
+                <section>
+                    <h3>Эпики, Истории и Задачи</h3>
+                    
+                    <p><strong>ЭПИК:</strong> "Система инвентаря" (слишком большой для Спринта).</p>
+                    
+                    <div class="fragment fade-in-then-semi-out">
+                        <p><strong>ЗАДАЧА:</strong> "Написать код для слота инвентаря" (атомарный шаг).</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Определение Готовности (DoD)</h3>
+                    
+                    <p>DoD — это "чек-лист", гарантирующий **Качество** и защиту от "Скоуп крипа".</p>
+                    
+                    <div class="fragment">
+                        <h4 class="red-accent">Пример DoD для "Создать модель оружия":</h4>
+                        <ol style="font-size: 0.85em;">
+                            <li>Модель соответствует концепт-арту.</li>
+                            <li>Имеет настроенные UV-карты.</li>
+                            <li>Прошла проверку на количество полигонов (менее 5k).</li>
+                        </ol>
+                    </div>
+                </section>
+            </section>
+
+            <section>
+                <h2>Инструмент №2: Оценка Задач (Story Points)</h2>
+                <p class="fragment">Мы оцениваем **СЛОЖНОСТЬ** задачи относительно другой задачи, а не в часах.</p>
+
+                <div class="r-stack">
+                    <div class="fragment fade-in-then-semi-out" data-fragment-index="1">
+                        <h3 class="blue-accent">❌ Почему не часы?</h3>
+                        <ul>
+                            <li>Часы субъективны и зависят от опыта.</li>
+                            <li>Часы плохо учитывают неожиданные сложности/риски.</li>
+                        </ul>
+                    </div>
+
+                    <div class="fragment" data-fragment-index="2">
+                        <h3 class="green-accent">✅ Story Points</h3>
+                        <p>Оценка: Трудоемкость + Сложность + Неопределенность.</p>
+                        <blockquote>
+                            1, 2, 3, 5, 8, 13, 20...
+                        </blockquote>
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>Техника: Planning Poker 🃏</h2>
+                <p>Метод оценки, который обеспечивает **консенсус** в команде.</p>
+                
+                <div class="r-hstack" style="display: flex; flex-direction: row; align-items: center; justify-content: center;">
+                    <div style="flex: 1;">
+                        <h3 class="blue-accent">1. Роли</h3>
+                        <ul>
+                            <li>**PO:** Объясняет Story.</li>
+                            <li>**Devs:** Голосуют картами.</li>
+                            <li>**SM:** Модерирует процесс.</li>
+                        </ul>
+                    </div>
+                    <div class="fragment" style="flex: 2; border-left: 1px solid #ddd; padding-left: 20px;">
+                        <h3 class="blue-accent">2. Процесс</h3>
+                        <ol>
+                            <li>Команда обсуждает сложности.</li>
+                            <li>Все **одновременно** показывают карту (SP).</li>
+                            <li>При расхождении голосов: объяснение позиций (самый высокий/низкий).</li>
+                            <li>Повторное голосование до **консенсуса**.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Сравнение: Относительная Оценка</h2>
+                <p>Оценивайте сложность, а не время!</p>
+
+                <div class="r-hstack" style="display: flex; flex-direction: row; align-items: center; justify-content: center;">
+                    <div style="flex: 1; text-align: center; border-right: 1px solid #ddd;">
+                        <h3 class="green-accent">Задача А: 2 SP</h3>
+                        <p>Создание простой кнопки "Пуск".</p>
+                    </div>
+
+                    <div class="fragment" style="flex: 1; text-align: center; border-right: 1px solid #ddd;">
+                        <h3 style="color: #f39c12;">Задача Б: 5 SP</h3>
+                        <p>Написание логики прыжка героя (физика, анимация).</p>
+                    </div>
+
+                    <div class="fragment" style="flex: 1; text-align: center;">
+                        <h3 class="red-accent">Задача В: 20 SP</h3>
+                        <p>Настройка мультиплеера для 8 игроков (сервера, синхронизация).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-background-color="#34495e">
+                <h2 style="color: white;">Объем + Оценка = Скорость (Velocity)</h2>
+                <p style="color: #bdc3c7;">Управление Объем и Прогнозирование Сроков.</p>
+
+                <div class="r-stack" style="margin-top: 40px;">
+                    <p class="fragment fade-in green-accent">
+                        **Скорость Команды (Velocity)** — это сумма Story Points, выполненных за один Спринт.
+                    </p>
+                    
+                    <div class="fragment fade-in" style="margin-top: 50px;">
+                        <p style="font-size: 1.2em; color: #ecf0f1;">**Velocity** — наш главный инструмент для **прогнозирования Сроков**.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Что Дальше?</h2>
+                
+                <div class="r-hstack" style="display: flex; flex-direction: row; align-items: center; justify-content: center;">
+                    <div style="flex: 1;">
+                        <h3 class="blue-accent">Ваша Практика 🛠️</h3>
+                        <ul>
+                            <li>Начало Лабораторной Работы.</li>
+                            <li>Оформление **10 User Stories**.</li>
+                            <li>**Оценка** этих Stories в баллах (SP).</li>
+                            <li>Фиксация **DoD** для своего проекта.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="fragment" style="flex: 1; border-left: 1px solid #ddd; padding-left: 20px;">
+                        <h3 class="red-accent">Следующий Модуль ➡️</h3>
+                        <p>Управление Ресурсами и Коммуникациями.</p>
+                        <ul>
+                            <li>Проведение Daily Scrum.</li>
+                            <li>Разрешение конфликтов.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'slide', 
+            
+            plugins: [ RevealMarkdown, RevealHighlight ]
+        });
+    </script>
+</body>
+</html>

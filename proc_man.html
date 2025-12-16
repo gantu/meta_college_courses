@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Управление процессами - Модуль 3</title>
+
+		<link rel="stylesheet" href="dist/reset.css">
+		<link rel="stylesheet" href="dist/reveal.css">
+		<link rel="stylesheet" href="dist/theme/simple.css" id="theme">
+
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<section>
+					<h1>Управление Процессами</h1>
+					<p>Модуль 3: Концепции Операционных Систем</p>
+				</section>
+
+				<section>
+					<h2>Что такое процесс?</h2>
+					<ul>
+						<li><strong>Процесс</strong> — это программа в состоянии выполнения.</li>
+						<li>Это не просто код программы, а активная сущность.</li>
+						<li>Включает в себя:
+							<ul>
+								<li>Счётчик команд (Program Counter)</li>
+								<li>Стек (для временных данных)</li>
+								<li>Секцию данных (глобальные переменные)</li>
+							</ul>
+						</li>
+					</ul>
+					<aside class="notes">Программа — это рецепт, а процесс — это повар, который готовит по этому рецепту.</aside>
+				</section>
+
+				<section>
+					<h2>Структура процесса в памяти</h2>
+					<p>Процесс имеет хорошо определённую структуру в памяти.</p>
+					<img src="images/3_01_Process_Memory.jpg" alt="Структура процесса" style="max-height: 450px; border: 2px dashed #ccc; padding: 10px;">
+				</section>
+				
+				<section>
+					<h2>Состояния процесса</h2>
+					<ol>
+						<li><strong>Новый (New):</strong> Процесс создаётся.</li>
+						<li><strong>Готовность (Ready):</strong> Готов к выполнению.</li>
+						<li><strong>Выполнение (Running):</strong> Инструкции процесса выполняются на ЦП.</li>
+						<li><strong>Ожидание (Waiting):</strong> Ждёт события.</li>
+						<li><strong>Завершён (Terminated):</strong> Процесс закончил выполнение.</li>
+					</ol>
+				</section>
+
+				<section>
+					<h2>Диаграмма жизненного цикла процесса</h2>
+					<p>Визуализация переходов между состояниями процесса.</p>
+					<img src="images/3_02_ProcessState.jpg" alt="Жизненный цикл процесса" style="max-height: 450px; border: 2px dashed #ccc; padding: 10px;">
+				</section>
+
+				<section>
+					<h2>Блок управления процессом (PCB)</h2>
+					<p>Для каждого процесса ОС хранит специальную структуру данных — <strong>Process Control Block (PCB)</strong>.</p>
+					<p>Это "паспорт" процесса, который содержит:</p>
+					<ul>
+						<li>Состояние процесса</li>
+						<li>Счётчик команд</li>
+						<li>Регистры ЦП</li>
+						<li>Информацию для планировщика</li>
+						<li>Информацию об управлении памятью</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Содержимое PCB</h2>
+					<p>Визуальное представление данных, хранящихся в PCB.</p>
+					<img src="images/3_03_PCB.jpg" alt="Структура PCB" style="max-height: 450px; border: 2px dashed #ccc; padding: 10px;">
+				</section>
+
+				<section>
+					<h2>Переключение контекста</h2>
+					<p>Когда ОС переключает ЦП с одного процесса на другой, она выполняет <strong>переключение контекста</strong>.</p>
+					<ol>
+						<li><strong>Сохранить</strong> состояние текущего процесса (все данные из его PCB).</li>
+						<li><strong>Загрузить</strong> состояние нового процесса (из его PCB).</li>
+					</ol>
+					<aside class="notes">Это чистые накладные расходы, система не выполняет полезной работы в этот момент.</aside>
+				</section>
+
+				<section>
+					<h2>Создание процессов</h2>
+					<p>Процессы могут создавать другие процессы, образуя дерево процессов.</p>
+					<ul>
+						<li><strong>Родительский процесс</strong> создаёт <strong>дочерние процессы</strong>.</li>
+						<li>В UNIX-подобных системах для этого используется системный вызов <code>fork()</code>.</li>
+						<li><code>exec()</code> загружает новую программу в адресное пространство процесса.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Завершение процессов</h2>
+					<p>Процесс завершается, когда выполняет свою последнюю инструкцию и вызывает системный вызов <code>exit()</code>.</p>
+					<ul>
+						<li>Все ресурсы процесса (память, файлы) освобождаются операционной системой.</li>
+						<li>"Зомби" — это процесс, который завершился, но его родитель еще не "забрал" его код завершения.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Ключевые выводы модуля</h2>
+					<ul>
+						<li><strong>Процесс</strong> — это выполняющаяся программа.</li>
+						<li>Процессы проходят через различные <strong>состояния</strong>.</li>
+						<li><strong>PCB</strong> — это структура данных, где ОС хранит всю информацию о процессе.</li>
+						<li>ОС управляет жизненным циклом процессов: их <strong>созданием</strong> и <strong>завершением</strong>.</li>
+					</ul>
+				</section>
+			</div>
+		</div>
+
+		<script src="dist/reveal.js"></script>
+		<script src="plugin/notes/notes.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				plugins: [ RevealNotes ]
+			});
+		</script>
+	</body>
+</html>

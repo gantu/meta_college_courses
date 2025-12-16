@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Модуль 5: Риски, Качество и Закупки</title>
+    <link rel="stylesheet" href="dist/reset.css">
+    <link rel="stylesheet" href="dist/reveal.css">
+    <link rel="stylesheet" href="dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="plugin/highlight/monokai.css">
+
+    <style>
+        :root {
+            --accent-blue: #3498db;
+            --accent-green: #2ecc71;
+            --accent-orange: #e67e22;
+            --accent-red: #e74c3c;
+        }
+        .reveal .blue { color: var(--accent-blue); }
+        .reveal .green { color: var(--accent-green); }
+        .reveal .orange { color: var(--accent-orange); }
+        .reveal .red { color: var(--accent-red); }
+
+        .reveal blockquote {
+            border-left: 15px solid var(--accent-orange);
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+        }
+        
+        .reveal .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section data-background-color="#2c3e50">
+                <h1 class="orange">ЗАЩИТА ПРОЕКТА</h1>
+                <h2>Модуль 5: Риски, Качество и Закупки</h2>
+                <p>Как предотвратить катастрофу и не выпустить "багодром"</p>
+            </section>
+
+            <section>
+                <h2>Главная мысль модуля</h2>
+                <blockquote class="fragment">
+                    "Надежда — это не стратегия."
+                </blockquote>
+                <p class="fragment">В этом модуле мы учимся быть <span class="blue">проактивными</span>, а не реактивными.</p>
+            </section>
+
+            <section>
+                <section>
+                    <h2>1. Управление Рисками 🔮</h2>
+                    <p>Риск-менеджмент — это искусство предсказывать будущее.</p>
+                    
+                    <div class="r-stack" style="margin-top: 30px;">
+                        <div class="fragment fade-in-then-semi-out card">
+                            <h3 class="orange">РИСК (Risk)</h3>
+                            <p>Вероятное событие в <strong>будущем</strong>.</p>
+                            <p><em>"Сервер может упасть в день релиза."</em></p>
+                        </div>
+                        <div class="fragment card">
+                            <h3 class="red">ПРОБЛЕМА (Issue)</h3>
+                            <p>Событие, происходящее <strong>сейчас</strong>.</p>
+                            <p><em>"Сервер лежит, игроки пишут гневные отзывы."</em></p>
+                        </div>
+                    </div>
+                    <p class="fragment green">Цель: Не дать Риску стать Проблемой.</p>
+                </section>
+
+                <section>
+                    <h3>Матрица Рисков</h3>
+                    <p>Мы оцениваем риски по двум параметрам:</p>
+                    <table style="font-size: 0.8em;">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Низкое Влияние</th>
+                                <th>Высокое Влияние</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Высокая Вероятность</strong></td>
+                                <td class="orange">Внимание (High)</td>
+                                <td class="red">КРИТИЧЕСКИЙ (Critical)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Низкая Вероятность</strong></td>
+                                <td class="green">Наблюдение (Low)</td>
+                                <td class="orange">Внимание (Medium)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="fragment" style="margin-top: 20px;">Мы тратим ресурсы только на <span class="red">Красную зону</span>.</p>
+                </section>
+
+                <section>
+                    <h3>4 Стратегии Реагирования</h3>
+                    <div class="r-hstack expand">
+                        <div class="card fragment" style="font-size: 0.7em;">
+                            <h4 class="green">Уклонение (Avoid)</h4>
+                            <p>Изменить план, чтобы риска не стало.</p>
+                            <p><em>"Убрать мультиплеер, если нет сетевого программиста."</em></p>
+                        </div>
+                        <div class="card fragment" style="font-size: 0.7em;">
+                            <h4 class="blue">Снижение (Mitigate)</h4>
+                            <p>Уменьшить вероятность или влияние.</p>
+                            <p><em>"Сделать бэкап сервера."</em></p>
+                        </div>
+                    </div>
+                    <div class="r-hstack expand">
+                        <div class="card fragment" style="font-size: 0.7em;">
+                            <h4 class="orange">Передача (Transfer)</h4>
+                            <p>Переложить ответственность.</p>
+                            <p><em>"Нанять паблишера для маркетинга."</em></p>
+                        </div>
+                        <div class="card fragment" style="font-size: 0.7em;">
+                            <h4 class="red">Принятие (Accept)</h4>
+                            <p>Ничего не делать (но иметь резерв).</p>
+                            <p><em>"Если заболею — возьму выходной."</em></p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section>
+                <section>
+                    <h2>2. Управление Качеством 🐛</h2>
+                    <p>Качество — это не "отсутствие багов". Это соответствие требованиям.</p>
+                    
+                    <div class="r-hstack" style="margin-top: 30px;">
+                        <div class="card fragment">
+                            <h3 class="blue">QA (Assurance)</h3>
+                            <p><strong>Процесс</strong></p>
+                            <p>Предотвращение дефектов.</p>
+                            <ul style="font-size: 0.7em;">
+                                <li>Стандарты кода</li>
+                                <li>Автотесты</li>
+                                <li>Code Review</li>
+                            </ul>
+                        </div>
+                        <div class="card fragment">
+                            <h3 class="green">QC (Control)</h3>
+                            <p><strong>Продукт</strong></p>
+                            <p>Поиск дефектов.</p>
+                            <ul style="font-size: 0.7em;">
+                                <li>Playtest</li>
+                                <li>Поиск багов</li>
+                                <li>Краш-тесты</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Технический Долг 💸</h3>
+                    <p>Метафора программирования.</p>
+                    <blockquote class="fragment">
+                        "Быстрый и грязный код сейчас = Кредит в банке."
+                    </blockquote>
+                    <ul class="fragment">
+                        <li>Вы получаете скорость <strong>сегодня</strong>.</li>
+                        <li>Вы платите "проценты" <strong>завтра</strong> (сложно добавлять фичи).</li>
+                        <li>Слишком много долга = <span class="red">Банкротство проекта</span> (невозможно обновлять).</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Стоимость Исправления Ошибки</h3>
+                    <p>Правило 1-10-100</p>
+                    <div class="r-hstack expand" style="align-items: flex-end;">
+                        <div class="fragment" style="height: 100px; background: var(--accent-green); width: 50px; margin: 5px;">$1<br><small>Дизайн</small></div>
+                        <div class="fragment" style="height: 200px; background: var(--accent-orange); width: 50px; margin: 5px;">$10<br><small>Кодинг</small></div>
+                        <div class="fragment" style="height: 400px; background: var(--accent-red); width: 50px; margin: 5px;">$100<br><small>Релиз</small></div>
+                    </div>
+                    <p class="fragment red">Чем позже найден баг, тем дороже его чинить!</p>
+                </section>
+            </section>
+
+            <section>
+                <section>
+                    <h2>3. Управление Закупками (Procurement) 🤝</h2>
+                    <p>Геймдев редко делает всё сам.</p>
+                    <h3 class="fragment orange">Анализ "Make or Buy"</h3>
+                    <p class="fragment">Стоит ли нам писать свой движок или купить Unity?</p>
+                    <ul class="fragment" style="font-size: 0.8em;">
+                        <li><strong>Make (Сделать):</strong> Полный контроль, но долго и дорого.</li>
+                        <li><strong>Buy (Купить):</strong> Быстро, дешевле, но зависимость от вендора.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Аутсорсинг</h3>
+                    <p>Что обычно покупают инди-студии?</p>
+                    <div class="r-hstack expand">
+                        <div class="card fragment">🎵 Звук / Музыка</div>
+                        <div class="card fragment">🌍 Локализация</div>
+                        <div class="card fragment">🎨 Арт-ассеты</div>
+                    </div>
+                </section>
+            </section>
+
+            <section data-background-color="#2c3e50">
+                <h2>Ваша Практика 🛠️</h2>
+                <h3 class="red">"Pre-Mortem" (Предсмертный анализ)</h3>
+                <p>На следующей лабе мы перенесемся на 6 месяцев в будущее.</p>
+                <p class="fragment">Ваш проект <strong>провалился</strong>.</p>
+                <p class="fragment green">Ваша задача: Написать "Историю провала" сейчас, чтобы предотвратить её в реальности.</p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'slide', 
+            plugins: [ RevealMarkdown, RevealHighlight ]
+        });
+    </script>
+</body>
+</html>

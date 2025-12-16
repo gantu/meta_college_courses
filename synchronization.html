@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Синхронизация - Модуль 5</title>
+
+		<link rel="stylesheet" href="dist/reset.css">
+		<link rel="stylesheet" href="dist/reveal.css">
+		<link rel="stylesheet" href="dist/theme/simple.css" id="theme">
+
+		<style>
+			/* Добавим стиль для выделения "опасного" кода */
+			.danger-code {
+				color: #D33;
+				font-weight: bold;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<section>
+					<h1>Модуль 5:</h1>
+					<h2>Синхронизация Процессов 🚦</h2>
+				</section>
+
+				<section>
+					<h2>Проблема (из Модуля 4)</h2>
+					<p>Что если два потока выполняют этот код одновременно?</p>
+					<pre><code data-trim data-noescape>
+// Глобальная переменная
+int counter = 0;
+
+// Поток А:
+counter++;
+
+// Поток Б:
+counter++;
+					</code></pre>
+					<p class="fragment">Мы ожидаем, что `counter` будет 2, но он может стать 1!</p>
+					<p class="fragment">Это называется <strong>"Состояние гонки" (Race Condition)</strong>.</p>
+				</section>
+
+				<section>
+					<h2>Почему `counter++` — это "гонка"?</h2>
+					<p>Потому что `counter++` — это не одна операция, а три:</p>
+					<ol>
+						<li><strong>Чтение:</strong> Прочитать `counter` из памяти в регистр ЦП (значение = 0).</li>
+						<li><strong>Увеличение:</strong> Увеличить значение в регистре (значение = 1).</li>
+						<li><strong>Запись:</strong> Записать новое значение из регистра обратно в память.</li>
+					</ol>
+					<div class="fragment" style="margin-top: 20px;">
+						<p>Иллюстрация "Состояния гонки":</p>
+						<img src="images/race-condition.png" alt="Состояние гонки" style="max-height: 350px; border: 2px dashed #ccc; padding: 10px;">
+					</div>
+				</section>
+
+				<section>
+					<h2>Решение: Критическая Секция</h2>
+					<ul>
+						<li><strong>Критическая секция</strong> — это участок кода, который обращается к общему ресурсу (как `counter`).</li>
+						<li class="fragment"><strong>Задача:</strong> Нам нужен способ гарантировать, что только **один** поток может находиться в своей критической секции в любой момент времени.</li>
+						<li class="fragment">Этот принцип называется <strong>"Взаимное исключение" (Mutual Exclusion)</strong>.</li>
+					</ul>
+				</section>
+				
+				<section>
+					<h2>Инструмент №1: Мьютекс (Mutex)</h2>
+					<p>Самый простой инструмент для взаимного исключения.</p>
+					<ul>
+						<li>Мьютекс — это "замо́к" (lock).</li>
+						<li class="fragment">Он имеет два состояния: <strong>ЗАБЛОКИРОВАН</strong> и <strong>СВОБОДЕН</strong>.</li>
+						<li class="fragment">У него две операции:
+							<ul>
+								<li><code>acquire()</code> (или `lock()`): "Получить замок". Если он свободен — занять его. Если занят — **ждать**.</li>
+								<li><code>release()</code> (или `unlock()`): "Освободить замок".</li>
+							</ul>
+						</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Аналогия: Мьютекс 🔑</h2>
+					<p>Мьютекс — это как **ключ от туалета** в кафе.</p>
+					<ul>
+						<li>Только один человек (поток) может взять ключ (<code>acquire</code>).</li>
+						<li>Остальные должны ждать в очереди, пока ключ не вернут.</li>
+						<li>Когда человек выходит, он возвращает ключ на место (<code>release</code>).</li>
+					</ul>
+				</section>
+				
+				<section>
+					<h2>Решение "гонки" с помощью Мьютекса</h2>
+					<p>Мы "защищаем" критическую секцию замком:</p>
+					<pre><code data-trim data-noescape>
+Mutex myLock; // Создаем замок
+
+// Поток А:
+myLock.acquire(); // 1. Взять ключ
+<span class="danger-code">counter++;</span>        // 2. Критическая секция
+myLock.release(); // 3. Вернуть ключ
+
+// Поток Б:
+myLock.acquire(); // Ждет, пока Поток А не отпустит
+<span class="danger-code">counter++;</span>
+myLock.release();
+					</code></pre>
+					<p class="fragment">Теперь результат всегда будет 2. Проблема решена!</p>
+				</section>
+
+				<section>
+					<h2>Инструмент №2: Семафор</h2>
+					<p>Семафор — это более мощный инструмент. Это счетчик.</p>
+					<ul>
+						<li>**Мьютекс** — это ключ (либо 0, либо 1).</li>
+						<li class="fragment">**Семафор** — это счетчик, который можно инициализировать любым числом `N`.</li>
+						<li class="fragment">Используется для контроля доступа к пулу из `N` ресурсов.</li>
+					</ul>
+				</section>
+				
+				<section>
+					<h2>Аналогия: Семафор 🅿️</h2>
+					<p>Семафор — это как **табло на парковке**, показывающее N свободных мест.</p>
+					<ul>
+						<li><strong>`wait()` (Ждать):</strong> Машина подъезжает. Если `N > 0`, она въезжает и `N` уменьшается. Если `N == 0`, машина ждет.</li>
+						<li class="fragment"><strong>`signal()` (Сигналить):</strong> Машина выезжает. `N` увеличивается, и, возможно, одна из ждущих машин въезжает.</li>
+					</ul>
+					<p class="fragment" style="margin-top: 20px;"><strong>Вывод:</strong> Мьютекс — это просто Семафор со счетчиком N=1.</p>
+				</section>
+				
+				<section>
+					<h2>Классическая проблема: Производитель-Потребитель</h2>
+					<p>Как синхронизировать два потока, если один (Производитель) кладет данные в буфер, а другой (Потребитель) их забирает?</p>
+					<img src="images/producer-consumer.png" alt="Производитель-Потребитель" style="max-height: 350px; border: 2px dashed #ccc; padding: 10px;">
+					<ul class="fragment">
+						<li>Нам нужен Мьютекс (для защиты самого буфера).</li>
+						<li>Нам нужен Семафор "Пустые" (чтобы Производитель уснул, если буфер полон).</li>
+						<li>Нам нужен Семафор "Полные" (чтобы Потребитель уснул, если буфер пуст).</li>
+					</ul>
+				</section>
+				
+				<section>
+					<h2>Новая проблема: "Дедлок" (Deadlock)</h2>
+					<p>Мы решили "гонку", но создали новую проблему.</p>
+					<p><strong>Дедлок (Взаимная блокировка)</strong> — это ситуация, когда два (или более) потока вечно ждут друг друга.</p>
+					<pre class="fragment"><code data-trim data-noescape>
+// Поток А
+lock_A.acquire();
+// ... делает что-то ...
+lock_B.acquire(); // Ждет Поток Б
+
+// Поток Б
+lock_B.acquire();
+// ... делает что-то ...
+lock_A.acquire(); // Ждет Поток А
+					</code></pre>
+					<p class="fragment">Оба потока "зависли" навсегда.</p>
+				</section>
+				
+				<section>
+					<h2>Визуализация "Дедлока"</h2>
+					<img src="images/deadlock.png" alt="Дедлок" style="max-height: 450px; border: 2px dashed #ccc; padding: 10px;">
+				</section>
+
+				<section>
+					<h2>Ключевые выводы модуля</h2>
+					<ul>
+						<li><strong>"Состояние гонки"</strong> происходит, когда несколько потоков одновременно работают с общими данными.</li>
+						<li><strong>"Критическая секция"</strong> — это "опасный" код.</li>
+						<li>Мы защищаем ее с помощью <strong>Мьютекса</strong> (замок 1-к-1) или <strong>Семафора</strong> (счетчик N).</li>
+						<li>Неправильное использование замков приводит к новой проблеме — <strong>"Дедлоку"</strong>.</li>
+					</ul>
+					<p class="fragment" style="margin-top: 30px;">...о котором мы поговорим в Модуле 6.</p>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="dist/reveal.js"></script>
+		<script src="plugin/notes/notes.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				plugins: [ RevealNotes ]
+			});
+		</script>
+	</body>
+</html>

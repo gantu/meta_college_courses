@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Модуль 4: Ресурсы, Коммуникации и Стейкхолдеры</title>
+    <link rel="stylesheet" href="dist/reset.css">
+    <link rel="stylesheet" href="dist/reveal.css">
+    <link rel="stylesheet" href="dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="plugin/highlight/monokai.css">
+
+    <style>
+        :root {
+            --accent-color-1: #3498db; /* Blue */
+            --accent-color-2: #2ecc71; /* Green */
+            --accent-color-3: #e67e22; /* Orange */
+        }
+        .reveal .blue-accent { color: var(--accent-color-1); }
+        .reveal .green-accent { color: var(--accent-color-2); }
+        .reveal .orange-accent { color: var(--accent-color-3); }
+
+        .reveal blockquote {
+            border-left: 15px solid var(--accent-color-1);
+            background-color: rgba(128, 128, 128, 0.1); /* Полупрозрачный фон */
+            padding: 20px 30px;
+        }
+        .reveal table th {
+            color: var(--accent-color-2);
+        }
+        .reveal .grid-quadrant {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid rgba(128, 128, 128, 0.3);
+            border-radius: 8px;
+            margin: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section data-background-color="#001f3f">
+                <h1 class="blue-accent">УПРАВЛЕНИЕ РЕСУРСАМИ, КОММУНИКАЦИЯМИ И СТЕЙКХОЛДЕРАМИ</h1>
+                <h2>Модуль 4: "Мягкие навыки" для PM</h2>
+            </section>
+
+            <section>
+                <h2>"Hard Skills" vs "Soft Skills"</h2>
+                <p>Вы можете идеально спланировать <span class="blue-accent">Объем</span> и <span class="green-accent">Расписание</span>...</p>
+                
+                <blockquote class="fragment">
+                    ...но проекты проваливаются из-за <span class="orange-accent">людей</span>, <span class="orange-accent">недопонимания</span> и <span class="orange-accent">ожиданий</span>.
+                </blockquote>
+
+                <p class="fragment">Этот модуль — о том, как управлять "человеческим фактором".</p>
+            </section>
+
+            <section>
+                <h2>Область 1: Управление Ресурсами (Командой)</h2>
+                <p>В Agile "ресурсы" — это не компьютеры. Это — <span class="blue-accent">люди</span> и их <span class="blue-accent">навыки</span>.</p>
+
+                <section>
+                    <h3>Стадии Развития Команды по Такману</h3>
+                    <p>Все команды проходят 4 обязательные стадии:</p>
+                    <ol>
+                        <li class="fragment">**Формирование (Forming):** Люди вежливы, знакомятся.</li>
+                        <li class="fragment"><span class="orange-accent">**Шторм / Конфликты (Storming):**</span> Появляются разногласия.</li>
+                        <li class="fragment">**Нормирование (Norming):** Команда находит общий язык, вырабатывает правила.</li>
+                        <li class="fragment"><span class="green-accent">**Выполнение (Performing):**</span> "Поток". Команда работает как единое целое.</li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h3>Фокус PM: Стадия "Шторма" 🌪️</h3>
+                    <p>Конфликт — это <span class="green-accent">нормально</span> и <span class="green-accent">необходимо</span> для роста команды.</p>
+                    <p class="fragment">Задача PM — не <span class="red-accent">подавить</span> конфликт, а <span class="blue-accent">направить</span> его в конструктивное русло.</p>
+                    <ul class="fragment">
+                        <li>**Проблема:** "Этот арт-стиль неэффективен!"</li>
+                        <li>**Решение PM:** "Давайте обсудим *критерии* эффективности, а не личные вкусы."</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Роль PM: Лидер-слуга (Servant Leader)</h3>
+                    <p>В Agile менеджер — это не "босс", который раздает приказы.</p>
+                    <p class="fragment">Это <span class="blue-accent">фасилитатор</span> и <span class="blue-accent">коуч</span>, чья главная задача:</p>
+                    <h3 class="fragment green-accent r-fit-text">Устранять Препятствия!</h3>
+                </section>
+            </section>
+
+            <section>
+                <h2>Область 2: Управление Коммуникациями</h2>
+                <p>Это "нервная система" проекта. Если она не работает — проект мертв.</p>
+                
+                <section>
+                    <h3>План Коммуникаций</h3>
+                    <p>PM должен ответить на 3 вопроса:</p>
+                    <table style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Вопрос</th>
+                                <th>Пример (Геймдев)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td><span class="blue-accent">ЧТО?</span> (Какая информация)</td>
+                                <td>Статус задач, блокеры, риски.</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td><span class="blue-accent">КТО?</span> (Аудитория)</td>
+                                <td>Команда, Инвестор, QA-отдел.</td>
+                            </tr>
+                            <tr class="fragment">
+                                <td><span class="blue-accent">КАК / КОГДА?</span> (Канал)</td>
+                                <td>Ежедневный Скрам, Trello, Еженедельный отчет.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section>
+                    <h3>Важнейший Инструмент: Daily Scrum</h3>
+                    <p>Самая важная (и самая неправильно используемая) встреча в Agile.</p>
+                    <ul>
+                        <li><span class="green-accent">Правила:</span> 15 минут, каждый день, в одно время, стоя.</li>
+                        <li><span class="red-accent">Это НЕ отчет</span> для PM.</li>
+                        <li><span class="blue-accent">Это встреча для команды</span>, чтобы синхронизировать планы на день.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Три Магических Вопроса</h3>
+                    <p>Каждый член команды отвечает:</p>
+                    <ol>
+                        <li class="fragment">Что я делал <span class="blue-accent">вчера</span>, чтобы помочь команде достичь цели Спринта?</li>
+                        <li class="fragment">Что я буду делать <span class="blue-accent">сегодня</span>, чтобы помочь команде достичь цели Спринта?</li>
+                        <li class="fragment"><span class="red-accent r-fit-text">Какие препятствия (Impediments) мне мешают?</span></li>
+                    </ol>
+                    <p class="fragment">Задача PM — услышать <span class="red-accent">вопрос №3</span> и немедленно заняться его решением.</p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Область 3: Управление Стейкхолдерами</h2>
+                <p><span class="blue-accent">Стейкхолдер</span> — любой, кто заинтересован в проекте, влияет на него или находится под его влиянием.</p>
+
+                <section>
+                    <h3>Примеры Стейкхолдеров (Геймдев)</h3>
+                    <ul>
+                        <li class="fragment"><span class="green-accent">Внутренние:</span> Ваша команда, CEO, отдел маркетинга.</li>
+                        <li class="fragment"><span class="orange-accent">Внешние:</span> Инвесторы, Игроки (Комьюнити), Издатель, Sony/Microsoft (Платформы).</li>
+                    </ul>
+                    <p class="fragment red-accent">Проблема: У них часто <span class="red-accent">противоречивые</span> интересы!</p>
+                </section>
+
+                <section>
+                    <h3>Инструмент: Матрица "Влияние / Интерес"</h3>
+                    <p>Мы не можем уделить всем одинаковое внимание. Приоритизируем!</p>
+                    
+                    <div class="r-hstack" style="align-items: stretch;">
+                        <div class="grid-quadrant fragment">
+                            <h4 class="orange-accent">Высокое Влияние / Низкий Интерес</h4>
+                            <p><strong>Держать в Курсе (Keep Satisfied)</strong></p>
+                            <p style="font-size: 0.7em;">(Пример: CEO, Юридический отдел)</p>
+                        </div>
+                        <div class="grid-quadrant fragment">
+                            <h4 class="green-accent">Высокое Влияние / Высокий Интерес</h4>
+                            <p><strong>Управлять Активно (Manage Closely)</strong></p>
+                            <p style="font-size: 0.7em;">(Пример: Инвестор, Издатель)</p>
+                        </div>
+                    </div>
+                    <div class="r-hstack" style="align-items: stretch;">
+                        <div class="grid-quadrant fragment">
+                            <h4 class="blue-accent">Низкое Влияние / Низкий Интерес</h4>
+                            <p><strong>Наблюдать (Monitor)</strong></p>
+                            <p style="font-size: 0.7em;">(Пример: СМИ, Конкуренты)</p>
+                        </div>
+                        <div class="grid-quadrant fragment">
+                            <h4 class="blue-accent">Низкое Влияние / Высокий Интерес</h4>
+                            <p><strong>Информировать (Keep Informed)</strong></p>
+                            <p style="font-size: 0.7em;">(Пример: Игровое комьюнити)</p>
+                        </div>
+                    </div>
+
+                </section>
+            </section>
+
+            <section data-background-color="#34495e">
+                <h2 style="color: white;">Выводы Модуля 4</h2>
+                
+                <blockquote class="fragment">
+                    Trello, Jira и План-график бесполезны, если команда не общается, а стейкхолдеры не вовлечены.
+                </blockquote>
+
+                <div class="fragment" style="margin-top: 40px;">
+                    <h3 class="green-accent">Ваша Практика 🛠️</h3>
+                    <p>На лабораторных работах мы будем симулировать <span class="green-accent">Daily Scrum</span>, выявлять <span class="red-accent">"Препятствия"</span> и управлять ими.</p>
+                </div>
+
+                <div class="fragment" style="margin-top: 40px;">
+                    <h3 class="orange-accent">Следующий Модуль ➡️</h3>
+                    <p>Модуль 5: Управление Рисками, Качеством и Закупками.</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'slide', 
+            
+            plugins: [ RevealMarkdown, RevealHighlight ]
+        });
+    </script>
+</body>
+</html>
